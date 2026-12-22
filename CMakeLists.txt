@@ -159,10 +159,11 @@ if (XMRIG_OS_WIN)
     list(APPEND SOURCES_OS
         res/app.rc
         src/App_win.cpp
+        src/base/kernel/Win7Compat.cpp
         src/crypto/common/VirtualMemory_win.cpp
         )
 
-    set(EXTRA_LIBS ws2_32 psapi iphlpapi userenv dbghelp synchronization)
+    set(EXTRA_LIBS kernel32 ws2_32 psapi iphlpapi userenv dbghelp synchronization)
 elseif (XMRIG_OS_APPLE)
     list(APPEND SOURCES_OS
         src/App_unix.cpp
